@@ -1,0 +1,59 @@
+<<<<<<< HEAD
+# You can use this file as a starting point.
+# Insert additional services or configuration parameters as needed.
+# Once your system is ready, write manifests files for Kubernetes, 
+# and test it with more camera services.
+services:
+  # collector:
+  #   build: ./collector
+  #   ports: 
+  #     - "31700:80"      
+  camera1:
+    # build: ./camera
+    image: ccuni/camera-service-2025w
+    restart: always
+    ports: 
+      - "31100:80"
+    deploy: 
+      mode: replicated
+      replicas: 1
+      resources:
+        limits:
+          cpus: '0.125' # an example
+  section: # could also be used per section (see a1 sheet)
+    # build: ./section
+    image: ccuni/section-service-2025w
+    ports: 
+      - "31400:80"
+    # environment:
+    #   - EXTERNAL_MONGODB_URL=mongodb://<???>:27017/
+    #   - EXTERNAL_MONGODB_DB=???
+    #   - EXTERNAL_MONGODB_COLLECTION=???
+
+=======
+services:
+  camera:
+    image: ccuni/camera-service-2025w
+
+  image-analysis:
+    image: ccuni/image-analysis-service-2025w
+
+  face-recognition:
+    image: ccuni/face-recognition-service-2025w
+
+  section:
+    image: ccuni/section-service-2025w
+
+  alert:
+    image: ccuni/alert-service-2025w
+
+  collector:
+    build: ./collector
+    environment:
+      - IMAGE_ANALYSIS_URL=http://image-analysis/frame
+      - FACE_RECOGNITION_URL=http://face-recognition/frame
+      - SECTION_URL=http://section/persons
+      - ALERT_URL=http://alert/alerts
+    ports:
+      - "8080:80"
+>>>>>>> aef285f (init commit)

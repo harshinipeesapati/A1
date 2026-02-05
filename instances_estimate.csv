@@ -1,0 +1,12 @@
+service_display_name,name,quantity,region,service_id,sku,"total_price, EUR",notes
+Instances (Compute Engine),E2 Custom Instance Core running in Frankfurt,5840.0,europe-west3,6F81-5844-456A,E075-1B11-D9CC,144.03497,
+Instances (Compute Engine),E2 Custom Instance Ram running in Frankfurt,6424.000000000001,europe-west3,6F81-5844-456A,779C-C26D-9379,21.23146,
+Instances (Compute Engine),Storage PD Capacity in Frankfurt,40.0,europe-west3,6F81-5844-456A,7A7B-EA46-2897,1.60474,
+,,,,,,,
+,,,,,Total Price:,166.87116,
+,,,,,,,
+"Prices are in EUR, effective date is 2026-02-05T10:07:13.657Z",,,,,,,
+,,,,,,,
+The estimated fees provided by Google Cloud Pricing Calculator are for discussion purposes only and are not binding on either you or Google. Your actual fees may be higher or lower than the estimate.,,,,,,,
+,,,,,,,
+Url to the estimate:,https://cloud.google.com/calculator?dl=CjhDaVF4TkRabU0ySmpOQzB6TTJNeExUUmlPR0l0WWpNell5MHpPV05sTkdNNVl6ZzVNbVFRQVE9PRokODgxNjNCRjktOTIzRS00NDZCLUE3REItNENGODg4MEIxMjM3,,,,,,

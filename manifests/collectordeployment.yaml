@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: collector
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: collector
+  template:
+    metadata:
+      labels:
+        app: collector
+    spec:
+      containers:
+      - name: collector
+        image: gcr.io/a1-12245530/collector:latest 
+        ports:
+        - containerPort: 80
+        env:
+        - name: IMAGE_ANALYSIS_URL
+          value: "http://image-analysis/frame"
+        - name: FACE_RECOGNITION_URL
+          value: "http://face-recognition/frame"
+        - name: SECTION_URL
+          value: "http://section/persons"
+        - name: ALERT_URL
+          value: "http://alert/alerts"
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "128Mi"
+          limits:
+            cpu: "250m"
+            memory: "256Mi"
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 80
+          initialDelaySeconds: 15
+          periodSeconds: 20
